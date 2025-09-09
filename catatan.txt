@@ -1,0 +1,105 @@
+composer create-project --prefer-dist laravel/laravel webtravel-kelas
+>ke env dulu (config db connection) -> php artisan migrate -> yes (langsung dibuatkan databasenya)
+composer require spatie/laravel-permission
+config ke user.php 
+config ke bootstrap/app.php
+composer require laravel/breeze --dev
+
+ php artisan make:model Region -m
+
+ HandleInertiaRequest.php
+
+ jalankan ini:
+  php artisan migrate:fresh --seed
+
+  ini kalau ketinggalan seed:  php artisan migrate:fresh --seed
+
+  composer update && composer install && npm install && npm run build
+
+   npm install clsx sweetalert2 @tabler/icons-react
+
+    npm install clsx sweetalert2 @tabler/icons-react
+
+    fa-fa-pencil
+
+   components seperti reusable widget di flutter
+
+   import React from 'react'
+
+rfc
+// <> </> namanya fragment (react)
+export default function Input() {
+  return (
+    <>
+    <div>Input</div>
+    </>
+  )
+}
+
+
+Utils Permission ada di resources/Utils
+
+ php artisan make:controller PermissionController -r
+
+
+utk nabigasi permission -> sebelumnya jalankan php artisan optimize
+ php artisan r:l --name=permissions (cek apakah routes nya ada)
+ php artisan r:l --name=roles   
+
+
+ navigasi ada di resources/js/layouts/authenlayout.jsx
+
+ kodingan view backend (react) nya ada di folder resources/js/Pages/Permissions/Index.jsx
+
+
+ login: 
+ admin 
+ password 
+
+setiap update ui jalankan perintah ini:
+composer update && composer install && npm install && npm run build
+
+ternyata masalah tampilan dashboard enggak muncul karena blm jalankan perintah update ui
+
+
+ php artisan migrate:fresh --seed && php artisan serve
+
+untuk migrasi ulang:
+  php artisan migrate:fresh --seed
+
+  npm run build => untuk restart (reload) kode ui react
+
+  npm i --save react-select
+
+      // destruct roles from usepage props
+    // Kode tersebut adalah cara untuk mengambil data roles dari props yang dikirimkan oleh backend Laravel ke frontend React melalui Inertia.js.
+    
+    // Di controller Laravel:
+//     return Inertia::render('UserManagement', [
+//     'roles' => Role::all(),
+//     'users' => User::all()
+// ]);
+
+// Di komponen React:
+// Mengambil hanya roles
+// const {roles} = usePage().props;
+
+// // Atau bisa juga mengambil semua props
+// const props = usePage().props;
+// // props.roles, props.users, dll
+
+// // Atau destructuring beberapa sekaligus
+// const {roles, users} = usePage().props;
+
+//ketika bikin ui dan route baru maka harus di clear semua dulu
+php artisan route:clear
+php artisan view:clear 
+php artisan cache:clear
+php artisan config:clear
+composer dump-autoload
+npm install
+npm run build
+
+php artisan storage:link
+
+npm install --save @tinymce/tinymce-react

@@ -1,0 +1,17 @@
+Jalanin di SQL:
+SELECT r.name 
+FROM model_has_roles mhr
+JOIN roles r ON r.id = mhr.role_id
+WHERE mhr.model_id = 1 AND mhr.model_type = 'App\\Models\\User';
+
+Menggunakan Laravel Tinker (lebih mudah):
+php artisan tinker
+// Cek roles user dengan ID 2
+$user = \App\Models\User::find(2);
+$user->roles()->pluck('name');
+
+// atau langsung dengan query
+DB::select("SELECT r.name 
+FROM model_has_roles mhr
+JOIN roles r ON r.id = mhr.role_id
+WHERE mhr.model_id = 1 AND mhr.model_type = 'App\\Models\\User'");

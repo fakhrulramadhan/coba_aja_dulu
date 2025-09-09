@@ -1,0 +1,25 @@
+import { usePage } from "@inertiajs/react";
+
+// ketik rfc
+// import React from 'react'
+
+export default function hasAnyPermission(permissions) {
+   
+    // destruct auth from usepage props 
+const {auth} = usePage().props;
+
+let allPermissions = auth.permissions;
+
+// define has permission is false
+let hasPermission = false; //let dinamis
+
+permissions.forEach(function(item) {
+    // do it if permission is match with key
+    if (allPermissions[item])
+    // assign hasPermission to true, 12 utils done
+      hasPermission = true;
+});
+
+
+  return hasPermission;
+}
