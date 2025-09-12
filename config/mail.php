@@ -39,7 +39,7 @@ return [
 
         'smtp' => [
             'transport' => 'smtp',
-            'scheme' => env('MAIL_SCHEME'),
+            // 'scheme' => env('MAIL_SCHEME'), //comment dulu
             'url' => env('MAIL_URL'),
             'host' => env('MAIL_HOST', '127.0.0.1'),
             'port' => env('MAIL_PORT', 2525),
@@ -85,7 +85,7 @@ return [
                 'smtp',
                 'log',
             ],
-            'retry_after' => 60,
+            // 'retry_after' => 60, //comment dulu
         ],
 
         'roundrobin' => [
@@ -94,7 +94,7 @@ return [
                 'ses',
                 'postmark',
             ],
-            'retry_after' => 60,
+            // 'retry_after' => 60, //comment dulu
         ],
 
     ],

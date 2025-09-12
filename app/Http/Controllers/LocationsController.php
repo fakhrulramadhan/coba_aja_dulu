@@ -100,6 +100,7 @@ class LocationsController extends Controller implements HasMiddleware
             "phone" => $request->phone,
             "address" => $request->address,
             "latitude" => $request->latitude,
+            "longitude" => $request->longitude,
             "image" => implode("|", $imagePaths) //index 0 image1.png|index 1 image2.jpg
         ]);
 
@@ -171,7 +172,7 @@ class LocationsController extends Controller implements HasMiddleware
         }
 
         // update database dengan gamabr baru
-        Locations::create([
+       $location->update([
             "title" => $request->title,
             "description" => $request->description,
             "officehours" => $request->officehours,

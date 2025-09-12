@@ -90,7 +90,7 @@ export default function index({auth}) {
                                 <Table.Td>{location.address}</Table.Td>
                                 <Table.Td>{location.latitude}</Table.Td>
                                 <Table.Td>{location.longitude}</Table.Td>
-                                <Table.Td>{location.category ? location.category_name : "N/A"}</Table.Td>
+                                <Table.Td>{location.category ? location.category.name : "N/A"}</Table.Td>
                                 <Table.Td>{location.ticket ? location.ticket.ticket_code : "N/A"}</Table.Td>
                                   <Table.Td>
                                 <div className="flex items-center gap-2">

@@ -1,0 +1,6 @@
+jalankan sql di tableplus:
+SELECT * FROM ticket_categories;
+INSERT INTO ticket_categories (name, created_at, updated_at) VALUES 
+('Regular', NOW(), NOW()),
+('VIP', NOW(), NOW()),
+('Premium', NOW(), NOW());

@@ -84,7 +84,7 @@ export default function Create({auth}) {
         <Card title={"Create new locations"}>
             {/* kalau klik button submit, maka akan diarahkan ke handlestoredata (onsubmit) */}
             <form onSubmit={handleSubmit}>
-                <Input label="Title" value={data.title} onchange={e => setData("title", e.target.value)} errors={errors.title}/>
+                <Input label="Title" value={data.title} onChange={e => setData("title", e.target.value)} errors={errors.title}/>
 
                 <label className="block mb-1 font-semibold" for="">Description</label>
                 {/* TinyMce Editor, api key dari tinycloud 
@@ -111,11 +111,11 @@ export default function Create({auth}) {
                 />
                 {errors.description && <div className="text-red-500 text-sm mt-1">{errors.description}</div>}
                 
-                <Input label="Office Hours" value={data.officehours} onchange={e => setData("officehours", e.target.value)} errors={errors.officehours}/>
-                <Input label="Phone" value={data.phone} onchange={e => setData("phone", e.target.value)} errors={errors.phone}/>
-                <Input label="Address" value={data.address} onchange={e => setData("address", e.target.value)} errors={errors.address}/>
-                <Input label="Latitude" value={data.latitude} onchange={e => setData("latitude", e.target.value)} errors={errors.latitude}/>
-                <Input label="Longitude" value={data.longitude} onchange={e => setData("longitude", e.target.value)} errors={errors.longitude}/>
+                <Input label="Office Hours" value={data.officehours} onChange={e => setData("officehours", e.target.value)} errors={errors.officehours}/>
+                <Input label="Phone" value={data.phone} onChange={e => setData("phone", e.target.value)} errors={errors.phone}/>
+                <Input label="Address" value={data.address} onChange={e => setData("address", e.target.value)} errors={errors.address}/>
+                <Input label="Latitude" value={data.latitude} onChange={e => setData("latitude", e.target.value)} errors={errors.latitude}/>
+                <Input label="Longitude" value={data.longitude} onChange={e => setData("longitude", e.target.value)} errors={errors.longitude}/>
                 {/* Category Select */}
                 <label className="block">Category</label>
                       <select 
@@ -141,10 +141,10 @@ export default function Create({auth}) {
                         <option key={ticket.id} value={ticket.id}>{ticket.ticket_code}</option>
                     ))}
                 </select>
-                        {errors.ticket_id && <div className="text-red-500 text-sm mt-1">{errors.ticket_id}</div>}
+                    {errors.ticket_id && <div className="text-red-500 text-sm mt-1">{errors.ticket_id}</div>}
                 {/* multiple image upload */}
                 <label className="block mb-1 font-semibold">Images (multiple allowed)</label>
-                    <input type="file" multiple onchange={e => setData("image", e.target.files)}
+                    <input type="file" multiple onChange={e => setData("image", e.target.files)}
                     className="mt-2"/>
                 {errors.image && <div className="text-red-500 text-sm mt-1">{errors.image}</div>}
                 {/* upload progress */}

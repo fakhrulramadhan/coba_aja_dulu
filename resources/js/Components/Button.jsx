@@ -1,5 +1,5 @@
 import { Link, useForm } from "@inertiajs/react";
-import { IconArrowBack, IconCheck, IconPencilCog, IconPlus, IconTrash } from "@tabler/icons-react";
+import { IconArrowBack, IconCheck, IconPencil, IconPencilCog, IconPlus, IconTrash } from "@tabler/icons-react";
 import React from "react";
 import Swal from "sweetalert2";
 
@@ -66,6 +66,13 @@ export default function Button({type, url, className, children, ...props}) {
       <button onClick={() => handleDeleteData(url)} className='px-4 py-2 rounded-lg bg-rose-50 text-rose-500 flex items-center gap-2 hover:bg-rose-100'>
         <IconTrash size={16} strokeWidth={1.5}/>
       </button>
+     }
+
+     {/* button edit enggak muncul karena type nya belum didaftarkan disini */}
+      {type === 'edit' && 
+       <Link href={url} className="px-4 py-2 rounded-lg bg-yellow-50 text-yellow-500 flex items-center gap-2 hover:bg-yellow-100">
+           <IconPencil size={16} strokeWidth={1.5}/>
+       </Link>
      }
     </>
   )

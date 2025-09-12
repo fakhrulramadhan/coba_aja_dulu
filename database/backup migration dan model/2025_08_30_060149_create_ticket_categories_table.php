@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    // comment dulu
     /**
      * Run the migrations.
      */
@@ -15,6 +16,7 @@ return new class extends Migration
             $table->id();
             $table->string('name')->unique();
             $table->timestamps();
+            $table->softDeletes(); // TAMBAHKAN INI jika ingin pakai SoftDeletes dari modelnya
         });
     }
 

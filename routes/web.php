@@ -4,8 +4,10 @@ use App\Http\Controllers\CategoriesController;
 use App\Http\Controllers\LocationsController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\ReviewController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\TicketController;
+use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\UserController;
 use App\Models\Locations;
 use Illuminate\Foundation\Application;
@@ -43,6 +45,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('/categories', CategoriesController::class);
     Route::resource('/locations', LocationsController::class);
     Route::resource('/tickets', TicketController::class);
+    Route::resource('/reviews', ReviewController::class);
+    Route::resource('/transactions', TransactionController::class);
     
 });
 

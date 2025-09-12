@@ -48,7 +48,7 @@ console.log('useForm data:', data);
          user={auth.user}
           header={<h2 className='font-semibold text-xl text-gray-800 leading-tight'>Edit Permissions</h2>}
        >
-        <Head title={'Create Permissions'}/>
+        <Head title={'Edit Permissions'}/>
     
         <Container>
             <Card title={'Edit permission'}>

@@ -23,6 +23,8 @@
         "vite": "^7.0.4"
     },
     "dependencies": {
+        "@radix-ui/react-dialog": "^1.1.15",
+        "@shadcn/ui": "^0.0.4",
         "@tabler/icons-react": "^3.34.1",
         "@tinymce/tinymce-react": "^6.3.0",
         "clsx": "^2.1.1",

@@ -6,8 +6,10 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use App\Models\Ticket;
+use App\Models\TicketCategory;
 
-class TicketController extends Controller
+// agar function middlewarenya kebaca, pakai hasMuddleware
+class TicketController extends Controller implements HasMiddleware
 {
 
     public static function middleware()
@@ -26,7 +28,7 @@ class TicketController extends Controller
     {
         // request untuk pencarian
         $tickets = Ticket::select("id", "ticket_code", "name", "price_per_pack", "qty")
-            ->when($request->seatch, fn($query) => $query->where("ticket_code", "like", "%".$request->search."%"))
+            ->when($request->search, fn($query) => $query->where("ticket_code", "like", "%".$request->search."%"))
             ->latest()
             ->paginate()
             ->withQueryString();
@@ -48,8 +50,20 @@ class TicketController extends Controller
      */
     public function create()
     {
+        // TAMBAHKAN: Kirim data categories ke form
+        // $categories = TicketCategory::all();
+
+          // Jika tidak ada kategori, redirect dengan pesan error
+        // if ($categories->isEmpty()) {
+        //     return back()->with("error", "Harap buat kategori tiket terlebih dahulu!");
+        // }
+
         //
-        return inertia("Tickets/Create");
+        // return inertia("Tickets/Create", [
+        //     "categories" => $categories
+        // ]);
+
+          return inertia("Tickets/Create");
     }
 
     /**
@@ -59,19 +73,37 @@ class TicketController extends Controller
     {
         // validasi request
         $request->validate([
+            //  "ticket_category_id" => "required|exists:ticket_categories,id",
             "name" => "required|in:Regular,VIP",
             "price_per_pack" => "required|integer|min:0",
             "qty" => "required|integer|min:1"
         ]);
 
-        Ticket::create([
-            "ticket_code" => "T".mt_rand(1000, 9999), //T0123
-            "name" => $request->name,
-            "price_per_pack" => $request->price_per_pack,
-            "qty" => $request->qty
-        ]);
+        // Ticket::create([
+        //    "ticket_category_id" => $request->ticket_category_id, 
+        //     "name" => $request->name,
+        //     "ticket_code" => "T".mt_rand(1000, 9999), //T0123
+        //     "name" => $request->name,
+        //     "price_per_pack" => $request->price_per_pack,
+        //     "qty" => $request->qty
+        // ]);
 
-        return to_route("tickets.index")->with("success", "Ticket berhasil ditambahkan");
+        // return to_route("tickets.index")->with("success", "Ticket berhasil ditambahkan");
+
+         try {
+            Ticket::create([
+                "ticket_code" => "T".mt_rand(1000, 9999),
+                "ticket_category_id" => $request->ticket_category_id,
+                "name" => $request->name,
+                "price_per_pack" => $request->price_per_pack,
+                "qty" => $request->qty
+            ]);
+
+            return to_route("tickets.index")->with("success", "Ticket berhasil ditambahkan");
+            
+        } catch (\Exception $e) {
+            return back()->withErrors(['error' => 'Gagal menyimpan tiket: ' . $e->getMessage()]);
+        }
     }
 
     /**
@@ -88,8 +120,13 @@ class TicketController extends Controller
     public function edit(Ticket $ticket)
     {
         //
+         // TAMBAHKAN: Kirim data categories ke form edit juga
+        $categories = TicketCategory::all();
+
         return inertia("Tickets/Edit", [
-            "ticket" => $ticket]);
+            "ticket" => $ticket,
+            "categories" => $categories
+        ]);
     }
 
     /**
@@ -97,8 +134,9 @@ class TicketController extends Controller
      */
     public function update(Request $request, Ticket $ticket)
     {
-        //validasi request
+        //validasi requests
         $request->validate([
+            // "ticket_category_id" => "required|exists:ticket_categories,id",
             "name" => "required|in:Regular,VIP",
             "price_per_pack" => "required|integer|min:0",
             "qty" => "required|integer|min:1"
@@ -111,6 +149,21 @@ class TicketController extends Controller
         ]);
 
         return to_route("tickets.index")->with("success", "Ticket berhasil diperbaharui");
+
+        
+        // try {
+        //     $ticket->update([
+        //         // "ticket_category_id" => $request->ticket_category_id,
+        //         "name" => $request->name,
+        //         "price_per_pack" => $request->price_per_pack,
+        //         "qty" => $request->qty
+        //     ]);
+
+        //     return to_route("tickets.index")->with("success", "Ticket berhasil diperbaharui");
+            
+        // } catch (\Exception $e) {
+        //     return back()->withErrors(['error' => 'Gagal mengupdate tiket: ' . $e->getMessage()]);
+        // }
     }
 
     /**

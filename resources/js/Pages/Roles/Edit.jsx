@@ -1,12 +1,12 @@
 import React from "react";
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout'
-import Container from '@/Components/Container'
-import { Head, useForm, usePage } from '@inertiajs/react'
-import Input from '@/Components/Input'
-import Button from '@/Components/Button'
-import Card from '@/Components/Card'
-import Checkbox from '@/Components/Checkbox'
-import Swal from 'sweetalert2'
+import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout"
+import Container from "@/Components/Container"
+import { Head, useForm, usePage } from "@inertiajs/react"
+import Input from "@/Components/Input"
+import Button from "@/Components/Button"
+import Card from "@/Components/Card"
+import Checkbox from "@/Components/Checkbox"
+import Swal from "sweetalert2"
 
 export default function Edit({auth}) {
 
@@ -63,7 +63,7 @@ export default function Edit({auth}) {
             <Container>
                 <Card title={"Edit role"}>
                     <form onSubmit={handleUpdateData}>
-                        <div className='mb-4'>
+                        <div className="mb-4">
                             <Input
                                 label={"Role Name"}
                                 type={"text"}
@@ -75,7 +75,7 @@ export default function Edit({auth}) {
                                 placeholder="Input role name..."
                             />
                         </div>
-                        <div className='mb-4'>
+                        <div className="mb-4">
                             {/* berupa kotak, memuat data permissions dari create controller */}
                             <div className="grid grid-cols-2 gap-4">
                                 {Object.entries(permissions).map(
@@ -83,7 +83,7 @@ export default function Edit({auth}) {
                                         <div key={i}
                                         className="p-4 bg-white rounded-lg shadow-md"
                                         >
-                                            <h3 className='font-bold text-lg mb-2'>
+                                            <h3 className="font-bold text-lg mb-2">
                                                 {group}
                                             </h3>
     
@@ -105,7 +105,7 @@ export default function Edit({auth}) {
                                             </div>
                                             {/* mt margin top jarak atas */}
                                             {errors?.selectedPermissions && (
-                                                <div className='text-xs text-red-500 mt-4'>
+                                                <div className="text-xs text-red-500 mt-4">
                                                     {errors.selectedPermissions}
                                                 </div>
                                             )}
@@ -114,7 +114,7 @@ export default function Edit({auth}) {
                                 )}
                             </div>
                         </div>
-                        <div className='flex items-center gap-2'>
+                        <div className="flex items-center gap-2">
                             <Button type={"submit"}/>
                             <Button type={"cancel"} url={route("roles.index")}/>
                         </div>

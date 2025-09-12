@@ -45,6 +45,7 @@ class PermissionTableSeeder extends Seeder
         Permission::create(['name' => 'locations edit', 'guard_name' => 'web']);
         Permission::create(['name' => 'locations delete', 'guard_name' => 'web']);
 
+        // role admin untuk reviews create enggak ada disini
         Permission::create(['name' =>'reviews index', 'guard_name' => 'web']);
         Permission::create(['name' => 'reviews edit', 'guard_name' => 'web']);
         Permission::create(['name' => 'reviews delete', 'guard_name' => 'web']);

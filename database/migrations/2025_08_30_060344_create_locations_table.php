@@ -24,10 +24,10 @@ return new class extends Migration
             $table->foreignId('category_id')
                     ->constrained('categories')
                     ->onDelete('cascade');
-            $table->foreignId('region_id')
+            $table->foreignId('ticket_id')
                     ->nullable()
-                    ->constrained('regions')
-                    ->onDelete('set null'); //kalau region ke hapus maka set null
+                    ->constrained('tickets')
+                    ->onDelete('set null'); //kalau ticket_id ke hapus maka set null
             $table->timestamps();
         });
     }

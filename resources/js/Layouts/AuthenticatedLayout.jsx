@@ -75,6 +75,14 @@ export default function AuthenticatedLayout({ header, children }) {
                           {hasAnyPermission(['tickets index']) &&
                             <NavLink href={route('tickets.index')} active={route().current('tickets*')}>Tickets</NavLink>
                         }
+
+                         {hasAnyPermission(['reviews index']) &&
+                            <NavLink href={route('reviews.index')} active={route().current('reviews*')}>Reviews</NavLink>
+                        }
+
+                        {hasAnyPermission(['transactions index']) &&
+                            <NavLink href={route('transactions.index')} active={route().current('transactions*')}>Transactions</NavLink>
+                        }
                             </div>
                         </div>
 
@@ -215,6 +223,14 @@ export default function AuthenticatedLayout({ header, children }) {
 
                           {hasAnyPermission(['tickets index']) &&
                            <ResponsiveNavLink href={route('tickets.index')} active={route().current('tickets*')}>Tickets</ResponsiveNavLink>
+                        }
+
+                         {hasAnyPermission(['reviews index']) &&
+                           <ResponsiveNavLink href={route('reviews.index')} active={route().current('reviews*')}>Reviews</ResponsiveNavLink>
+                        }
+
+                        {hasAnyPermission(['transactions index']) &&
+                            <ResponsiveNavLink href={route('transactions.index')} active={route().current('transactions*')}>Transactions</ResponsiveNavLink>
                         }
                                 
                        

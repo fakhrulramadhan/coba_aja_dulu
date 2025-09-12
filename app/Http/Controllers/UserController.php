@@ -33,10 +33,11 @@ class UserController extends Controller implements HasMiddleware
         //
         $users = User::with('roles')
                 ->when(request('search'), fn($query) => $query->where('name', 'like', '%' .request('search').'%'))
-                ->latest()
+                // ->latest()
+                ->orderBy('id', 'ASC')
                 ->paginate(6);
 
-        return inertia('Users/Index', ['users' => $users, 'filters' => $request->only('search')]);
+        return inertia('Users/Index', ['users' => $users, 'filters' => $request->only(['search'])]);
     }
 
     /**
@@ -97,7 +98,8 @@ class UserController extends Controller implements HasMiddleware
             $validated = $request->validate([
                 'name' => 'required|string|min:3|max:255',
                 'email' => 'required|email|unique:users,email',
-                'phone' => 'nullable|string|max:20',
+                // 'phone' => 'nullable|string|max:20',
+                'phone' => 'required',
                 'password' => 'required|confirmed|min:4',
                 'selectedRoles' => 'required|array|min:1',
             ]);
@@ -171,12 +173,14 @@ class UserController extends Controller implements HasMiddleware
         $request->validate([
             'name' => 'required|min:3|max:255',
             'email' => 'required|email|unique:users,email,'.$user->id,
+            'phone' => 'required',
             'selectedRoles' => 'required|array|min:1'
         ]);
 
         // update user data
         $user->update([
             'name' => $request->name,
+            'phone' => $request->phone,
             'email' => $request->email
         ]);
 

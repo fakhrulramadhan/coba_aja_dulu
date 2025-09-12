@@ -103,3 +103,15 @@ npm run build
 php artisan storage:link
 
 npm install --save @tinymce/tinymce-react
+ 
+php artisan migrate:fresh --seed = mengosongkan tabel dan data, isi tabel nya lagi dan tambah datanya lagi
+ketika di migrate fresh seed ulang maka jalankan ini lagi di sql:
+jalankan sql di tableplus:
+SELECT * FROM ticket_categories;
+INSERT INTO ticket_categories (name, created_at, updated_at) VALUES 
+('Regular', NOW(), NOW()),
+('VIP', NOW(), NOW()),
+('Premium', NOW(), NOW());
+
+ npm install --save @shadcn/ui  
+  npm install --save @radix-ui/react-dialog

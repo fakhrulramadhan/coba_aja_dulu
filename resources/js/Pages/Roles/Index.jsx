@@ -1,36 +1,36 @@
 // rfc
 import React from "react";
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import Container from '@/Components/Container';
-import Table from '@/Components/Table';
-import Button from '@/Components/Button';
-import Pagination from '@/Components/Pagination';
-import { Head, usePage } from '@inertiajs/react';
-import Search from '@/Components/Search';
-import hasAnyPermission from '@/Utils/Permissions';
+import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import Container from "@/Components/Container";
+import Table from "@/Components/Table";
+import Button from "@/Components/Button";
+import Pagination from "@/Components/Pagination";
+import { Head, usePage } from "@inertiajs/react";
+import Search from "@/Components/Search";
+import hasAnyPermission from "@/Utils/Permissions";
 
 // auth = yang sudah login yg bisa mengakses halaman ini
 export default function Index({auth}) {
   
-    const { roles, filters } = usePage().props; //usepage (fungsi)
+    const { roles, filters } = usePage().props; //usepage (fungsi) = artinya manggil fungsi
   return (
     <AuthenticatedLayout
         user={auth.user}
         header={
-            <h2 className='font semibold text-xl text-gray-800 leading-tight'>
+            <h2 className="font semibold text-xl text-gray-800 leading-tight">
                 Roles
             </h2>
         }
     >
         {/* </Head> */}
-        <Head title={'Roles'}/> 
+        <Head title={"Roles"}/> 
             <Container>
                 {/* jarak ke bawah 4 (ke samping) */}
-                <div className='mb-4 items-center justify-between gap-4'>
+                <div className="mb-4 items-center justify-between gap-4">
                     {hasAnyPermission(["roles create"]) &&
-                        <Button type={"add"} url={route('roles.create')}/>}
+                        <Button type={"add"} url={route("roles.create")}/>}
 
-                    <div className='w-full md:w-4/6'>
+                    <div className="w-full md:w-4/6">
                         <Search
                          url={route("roles.index")}
                          placeholder={"Search roles data by name..."}
@@ -63,9 +63,9 @@ export default function Index({auth}) {
                                         {role.name}
                                     </Table.Td>
                                     <Table.Td>
-                                        <div className='flex items-center gap-2 flex-wrap'>
+                                        <div className="flex items-center gap-2 flex-wrap">
                                             {role.name == "admin" ? (
-                                                <span className='inline-flex items-center px-3 py-1 rounded-full text-sm bg-sky-100 text-sky-700'>All Permissions</span>
+                                                <span className="inline-flex items-center px-3 py-1 rounded-full text-sm bg-sky-100 text-sky-700">All Permissions</span>
                                             ) : (
                                                 role.permissions.map(
                                                     (permission, i) => (
@@ -80,7 +80,7 @@ export default function Index({auth}) {
                                         </div>
                                     </Table.Td>
                                     <Table.Td>
-                                        <div className='flex items-center gap-2'>
+                                        <div className="flex items-center gap-2">
                                             {hasAnyPermission(["roles edit"]) &&
                                                 (
                                                     <Button type={"edit"} url={route("roles.edit", role.id)}/>
